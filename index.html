@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GRAND ASIA — Премиум Онлайн-визитка</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --brand-blue: #0047AB;
+            --brand-red: #E11D48;
+            --glass-bg: rgba(255, 255, 255, 0.42);
+            --glass-border: rgba(255, 255, 255, 0.85);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #eef2f6;
+            color: #0f172a;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, .brand-font {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        }
+
+        /* Арткы фон сүрөтү үчүн катмар */
+        .custom-bg-layer {
+            position: fixed;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: -3;
+        }
+
+        /* Жумшак жарык торчо фон (сүрөт даана көрүнүшү үчүн жеңил тунук) */
+        .bg-grid-pattern {
+            position: fixed;
+            inset: 0;
+            background-image: 
+                radial-gradient(at 10% 10%, rgba(0, 71, 171, 0.06) 0px, transparent 50%),
+                radial-gradient(at 90% 15%, rgba(225, 29, 72, 0.06) 0px, transparent 50%);
+            background-color: rgba(255, 255, 255, 0.12);
+            z-index: -2;
+        }
+
+        /* Арткы пландагы көп сандаган тунук логотиптер торчосу */
+        .bg-watermark-wrapper {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+            gap: 24px 16px;
+            padding: 16px;
+            align-content: center;
+            justify-items: center;
+            opacity: 0.34;
+        }
+
+        .bg-watermark-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transform: rotate(0deg);
+            user-select: none;
+        }
+
+        /* Негизги күчөтүлгөн айнек (Glassmorphism) контейнер - арткы сүрөттү жана логотиптерди өткөрүп көрсөтөт */
+        .glass-shell {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(8px) saturate(140%);
+            -webkit-backdrop-filter: blur(8px) saturate(140%);
+            border: 1.5px solid rgba(255, 255, 255, 0.78);
+            box-shadow: 
+                0 32px 64px -16px rgba(15, 23, 42, 0.12),
+                inset 0 1px 1px rgba(255, 255, 255, 0.9),
+                inset 0 -1px 1px rgba(255, 255, 255, 0.4);
+        }
+
+        /* Бөлүмдөрдүн тунук айнек катмары */
+        .glass-section {
+            background: rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(6px) saturate(150%);
+            -webkit-backdrop-filter: blur(6px) saturate(150%);
+            border: 1px solid rgba(255, 255, 255, 0.75);
+            box-shadow: 
+                0 8px 32px -4px rgba(15, 23, 42, 0.05),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        }
+
+        /* Логотиптин айланасындагы жарык шакекче */
+        .logo-halo {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.35));
+            backdrop-filter: blur(16px);
+            padding: 3px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 15px 35px -5px rgba(0, 71, 171, 0.15);
+        }
+
+        /* Өзгөчө айнек Bento карточкалар */
+        .bento-card {
+            background: rgba(162 160 193 / 48%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(182, 182, 182, 0.88);
+            box-shadow: 
+                0 6px 20px -2px rgba(15, 23, 42, 0.04),
+                inset 0 1px 0 rgba(255, 255, 255, 0.95);
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bento-card:hover {
+            background: rgba(255, 255, 255, 0.82);
+            transform: translateY(-2px);
+            box-shadow: 0 14px 28px -8px rgba(15, 23, 42, 0.09);
+            border-color: #ffffff;
+        }
+
+        .bento-card:active {
+            transform: scale(0.985);
+        }
+
+        /* Жылтыраган блик эффектиси */
+        .shimmer-effect::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -50%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.85), transparent);
+            transform: skewX(-25deg);
+            transition: 0.7s;
+        }
+        .shimmer-effect:hover::after {
+            left: 150%;
+        }
+
+        /* Анимациялар */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
+        .float-logo {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+
+        @keyframes modalPop {
+            0% { opacity: 0; transform: scale(0.94) translateY(12px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-animate {
+            animation: modalPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex justify-center items-center sm:py-8 relative overflow-x-hidden selection:bg-blue-100 selection:text-blue-900">
+
+    <!-- ===================================================================== -->
+    <!-- АДМИН ҮЧҮН: АРТКЫ ФОН СҮРӨТҮН УШУЛ ЖЕРДЕН КОЮҢУЗ (url('...'))       -->
+    <!-- ===================================================================== -->
+    <div id="customBgLayer" class="custom-bg-layer" style="background-image: url('./images/photo_2026-12-10_18-10-43.jpg');"></div>
+    <div class="bg-grid-pattern"></div>
+
+    <!-- Арткы пландагы көп сандаган тунук GA логотиптери -->
+    <div id="fallbackWatermark" class="bg-watermark-wrapper" aria-hidden="true"></div>
+
+    <!-- Негизги мобилдик контейнер -->
+    <div class="w-full max-w-[420px] glass-shell sm:rounded-[44px] overflow-hidden min-h-screen sm:min-h-[720px] flex flex-col relative">
+
+        <!-- Жогорку декоративдик сызык (Логотип түстөрүндө: Көк -> Кызыл) -->
+        <div class="h-1.5 w-full bg-gradient-to-r from-[#0047AB] via-blue-500 to-[#E11D48]"></div>
+
+        <!-- Жогорку бөлүк: Логотип жана Бренд -->
+        <header class="px-6 pt-12 pb-7 relative z-10 flex flex-col items-center text-center">
+            
+            <!-- Логотип (Админ src="" аркылуу өзгөртөт) -->
+            <div class="logo-halo float-logo mb-4">
+                <div class="w-24 h-24 rounded-[27px] bg-white/90 flex items-center justify-center relative overflow-hidden p-2">
+                    <img id="brandLogoImg"
+                         src="./images/photo_2026-12-10_18-10-43.jpg"
+                         alt="GRAND ASIA логотип"
+                         class="w-full h-full object-contain hidden"
+                         onload="if(this.getAttribute('src') && this.getAttribute('src').trim() !== '') { this.classList.remove('hidden'); document.getElementById('defaultLogoIcon').classList.add('hidden'); }"
+                         onerror="this.classList.add('hidden'); document.getElementById('defaultLogoIcon').classList.remove('hidden');">
+
+                    <div id="defaultLogoIcon" class="w-full h-full flex flex-col items-center justify-center">
+                        <span class="text-2xl font-black tracking-tighter">
+                            <span class="text-[#0047AB]">G</span><span class="text-[#E11D48]">A</span>
+                        </span>
+                        <span class="text-[8px] font-bold tracking-widest text-slate-400 uppercase mt-0.5">CARGO</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Компаниянын аты -->
+            <div class="inline-flex items-center gap-1.5">
+                <h1 class="text-[24px] font-extrabold tracking-tight text-slate-900">
+                    <span class="text-[#0047AB]">GRAND</span> <span class="text-[#E11D48]">ASIA</span>
+                </h1>
+                <svg class="w-5 h-5 text-blue-600 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm-1.9 14.7L6 12.6l1.5-1.5 2.6 2.6 6.4-6.4 1.5 1.5-7.9 7.9z"/>
+                </svg>
+            </div>
+            
+            <!-- Маршрут визуализациясы -->
+            <div class="flex items-center gap-2 mt-3 bg-white/60 backdrop-blur-md border border-white/80 px-4 py-1.5 rounded-full shadow-2xs">
+           
+                <span class="text-xs font-bold text-slate-800">🇰🇬 КР</span>
+                <span class="text-slate-400">•</span>
+                <span class="text-xs font-bold text-slate-800">🇷🇺 РФ</span>
+            </div>
+        </header>
+
+        <!-- Негизги байланыш бөлүмдөрү -->
+        <main class="px-5 pb-10 flex-1 flex flex-col justify-center gap-4 relative z-10">
+
+            <!-- 1. КЫРГЫЗСТАН БӨЛҮМҮ (Bento Grid) -->
+            <section class="glass-section rounded-[30px] p-3.5">
+                <div class="flex items-center justify-between px-2 mb-2.5">
+                    <div class="flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-white/80 flex items-center justify-center text-sm shadow-2xs">🇰🇬</span>
+                        <h2 class="text-[13px] font-extrabold uppercase tracking-wider text-slate-800">Кыргызстан</h2>
+                    </div>
+                    <span class="text-[11px] font-semibold text-[#0047AB] bg-white/70 border border-white px-2.5 py-0.5 rounded-full">Бишкек</span>
+                </div>
+
+                <!-- 2 мамычалуу Bento Grid -->
+                <div class="grid grid-cols-2 gap-2.5">
+                    <!-- WhatsApp Кыргызстан -->
+                    <button onclick="openModal('waKgModal')" class="bento-card shimmer-effect rounded-[22px] p-3.5 flex flex-col justify-between text-left group h-[122px]">
+                        <div class="flex justify-between items-start w-full">
+                            <div class="w-10 h-10 rounded-2xl bg-[#25D366]/15 text-[#16a34a] group-hover:bg-[#25D366] group-hover:text-white transition-all duration-300 flex items-center justify-center text-xl">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </div>
+                            <span class="text-[10px] font-bold bg-white/80 text-emerald-700 border border-emerald-100 px-2 py-0.5 rounded-full">2 номер</span>
+                        </div>
+                        <div>
+                            <div class="text-[14px] font-bold text-slate-900 leading-tight">WhatsApp</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5 flex items-center gap-1">
+                                Байланышуу <i class="fa-solid fa-arrow-right text-[9px] group-hover:translate-x-0.5 transition-transform"></i>
+                            </div>
+                        </div>
+                    </button>
+
+                    <!-- 2ГИС Кыргызстан -->
+                    <a href="https://2gis.kg/bishkek/firm/70000001019345060/74.620479%2C42.942385?m=74.620624%2C42.940327%2F16.54&immersive=on" target="_blank" class="bento-card shimmer-effect rounded-[22px] p-3.5 flex flex-col justify-between text-left group h-[122px]">
+                        <div class="flex justify-between items-start w-full">
+                            <div class="w-10 h-10 rounded-2xl bg-[#84cc16]/20 text-[#4d7c0f] group-hover:bg-[#84cc16] group-hover:text-white transition-all duration-300 flex items-center justify-center text-xs font-black tracking-tighter">
+                                2ГИС
+                            </div>
+                            <i class="fa-solid fa-location-dot text-slate-400 group-hover:text-[#65a30d] transition-colors text-xs"></i>
+                        </div>
+                        <div>
+                            <div class="text-[14px] font-bold text-slate-900 leading-tight">2ГИС Карта</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5 truncate">Дордой • Склад №15</div>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- 2. РОССИЯ БӨЛҮМҮ (Bento Grid) -->
+            <section class="glass-section rounded-[30px] p-3.5">
+                <div class="flex items-center justify-between px-2 mb-2.5">
+                    <div class="flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-white/80 flex items-center justify-center text-sm shadow-2xs">🇷🇺</span>
+                        <h2 class="text-[13px] font-extrabold uppercase tracking-wider text-slate-800">Россия</h2>
+                    </div>
+                    <span class="text-[11px] font-semibold text-[#E11D48] bg-white/70 border border-white px-2.5 py-0.5 rounded-full">Екатеринбург</span>
+                </div>
+
+                <!-- 2 мамычалуу Bento Grid -->
+                <div class="grid grid-cols-2 gap-2.5">
+                    <!-- WhatsApp Россия -->
+                    <button onclick="openModal('waRuModal')" class="bento-card shimmer-effect rounded-[22px] p-3.5 flex flex-col justify-between text-left group h-[122px]">
+                        <div class="flex justify-between items-start w-full">
+                            <div class="w-10 h-10 rounded-2xl bg-[#25D366]/15 text-[#16a34a] group-hover:bg-[#25D366] group-hover:text-white transition-all duration-300 flex items-center justify-center text-xl">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </div>
+                            <span class="text-[10px] font-bold bg-white/80 text-emerald-700 border border-emerald-100 px-2 py-0.5 rounded-full">2 номер</span>
+                        </div>
+                        <div>
+                            <div class="text-[14px] font-bold text-slate-900 leading-tight">WhatsApp</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5 flex items-center gap-1">
+                                Связаться <i class="fa-solid fa-arrow-right text-[9px] group-hover:translate-x-0.5 transition-transform"></i>
+                            </div>
+                        </div>
+                    </button>
+
+                    <!-- 2ГИС Россия -->
+                    <a href="https://2gis.ru/ekaterinburg/firm/1267165676608845/60.540806%2C56.862177" target="_blank" class="bento-card shimmer-effect rounded-[22px] p-3.5 flex flex-col justify-between text-left group h-[122px]">
+                        <div class="flex justify-between items-start w-full">
+                            <div class="w-10 h-10 rounded-2xl bg-[#84cc16]/20 text-[#4d7c0f] group-hover:bg-[#84cc16] group-hover:text-white transition-all duration-300 flex items-center justify-center text-xs font-black tracking-tighter">
+                                2ГИС
+                            </div>
+                            <i class="fa-solid fa-location-dot text-slate-400 group-hover:text-[#65a30d] transition-colors text-xs"></i>
+                        </div>
+                        <div>
+                            <div class="text-[14px] font-bold text-slate-900 leading-tight">2ГИС Карта</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5 truncate">ТЯК Екатеринбург / Южные</div>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- МОДАЛДЫК ТЕРЕЗЕЛЕР (WHATSAPP 2 КОНТАКТ)                               -->
+    <!-- ===================================================================== -->
+    <!-- МОДАЛДЫК ТЕРЕЗЕЛЕР (WHATSAPP 2 КОНТАКТ ЖАНА СКЛАД)                    -->
+    <!-- ===================================================================== -->
+
+    <!-- WhatsApp Кыргызстан: 2 Контакт -->
+    <div id="waKgModal" class="fixed inset-0 bg-slate-900/35 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
+        <div class="modal-animate bg-white/95 backdrop-blur-2xl border border-white rounded-[32px] max-w-[360px] w-full p-6 shadow-2xl">
+            <div class="flex justify-between items-center mb-1.5">
+                <div class="flex items-center gap-2">
+                    <span class="text-xl">🇰🇬</span>
+                    <h3 class="font-bold text-slate-900 text-[17px]">WhatsApp Кыргызстан</h3>
+                </div>
+                <button onclick="closeModal('waKgModal')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-500 transition">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
+            <p class="text-[12px] text-slate-400 mb-4">Байланышуу үчүн менеджерди тандаңыз:</p>
+
+            <div class="flex flex-col gap-2.5">
+                <!-- Контакт 1 -->
+                <a href="https://wa.me/996506386888?text=Саламатсызбы!%20Кыргызстанга%20жүк%20боюнча%20кайрылып%20жатам." target="_blank"
+                   class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50/90 hover:bg-emerald-50 border border-slate-200/80 hover:border-emerald-300 transition group">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-[#25D366] text-white flex items-center justify-center text-lg shadow-xs">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </div>
+                        <div>
+                            <div class="font-bold text-slate-800 text-[13px] group-hover:text-emerald-700">1-Контакт (Бексултан)</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">+996 (506) 38-68-88 • Жүк кабыл алуу</div>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-slate-300 group-hover:text-emerald-600 text-xs"></i>
+                </a>
+
+                <!-- Контакт 2 -->
+                <a href="https://wa.me/996999236666?text=Саламатсызбы!%20Товар%20сатып%20алуу%20(выкуп)%20боюнча%20жазып%20жатам." target="_blank"
+                   class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50/90 hover:bg-emerald-50 border border-slate-200/80 hover:border-emerald-300 transition group">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-[#128C7E] text-white flex items-center justify-center text-lg shadow-xs">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </div>
+                        <div>
+                            <div class="font-bold text-slate-800 text-[13px] group-hover:text-emerald-700">2-Контакт (Имаш)</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">+996 (999) 23-66-66 • Жук кабыл алуу </div>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-slate-300 group-hover:text-emerald-600 text-xs"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- WhatsApp Россия: 2 Контакт -->
+    <div id="waRuModal" class="fixed inset-0 bg-slate-900/35 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
+        <div class="modal-animate bg-white/95 backdrop-blur-2xl border border-white rounded-[32px] max-w-[360px] w-full p-6 shadow-2xl">
+            <div class="flex justify-between items-center mb-1.5">
+                <div class="flex items-center gap-2">
+                    <span class="text-xl">🇷🇺</span>
+                    <h3 class="font-bold text-slate-900 text-[17px]">WhatsApp Россия</h3>
+                </div>
+                <button onclick="closeModal('waRuModal')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-500 transition">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
+            <p class="text-[12px] text-slate-400 mb-4">Выберите менеджера для связи в России:</p>
+
+            <div class="flex flex-col gap-2.5">
+                <!-- Контакт 1 Россия -->
+                <a href="https://wa.me/79538257241?text=Здравствуйте!%20Пишу%20по%20поводу%20доставки%20груза%20в%20Москву." target="_blank"
+                   class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50/90 hover:bg-emerald-50 border border-slate-200/80 hover:border-emerald-300 transition group">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-[#25D366] text-white flex items-center justify-center text-lg shadow-xs">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </div>
+                        <div>
+                            <div class="font-bold text-slate-800 text-[13px] group-hover:text-emerald-700">1-Контакт (Атабек)</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">+7 (953) 825-72-41 • Склад Екатеринбург</div>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-slate-300 group-hover:text-emerald-600 text-xs"></i>
+                </a>
+
+                <!-- Контакт 2 Россия -->
+                <a href="https://wa.me/79826143060?text=Здравствуйте!%20Хочу%20рассчитать%20стоимость%20карго%20в%20РФ." target="_blank"
+                   class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50/90 hover:bg-emerald-50 border border-slate-200/80 hover:border-emerald-300 transition group">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-[#128C7E] text-white flex items-center justify-center text-lg shadow-xs">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </div>
+                        <div>
+                            <div class="font-bold text-slate-800 text-[13px] group-hover:text-emerald-700">2-Контакт (Нурсултан)</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">+7 (982) 614-30-60 • Склад Екатеринбург</div>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-slate-300 group-hover:text-emerald-600 text-xs"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        window.addEventListener('click', function(e) {
+            ['waKgModal', 'waRuModal'].forEach(id => {
+                const modal = document.getElementById(id);
+                if (e.target === modal) closeModal(id);
+            });
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const logoImg = document.getElementById('brandLogoImg');
+            const defaultIcon = document.getElementById('defaultLogoIcon');
+            const customBg = document.getElementById('customBgLayer');
+            const fallbackWatermark = document.getElementById('fallbackWatermark');
+
+            // Арткы фонго көп сандаган GA GRAND ASIA логотиптерин генерациялоо
+            if (fallbackWatermark) {
+                let logosHtml = '';
+                for (let i = 0; i < 65; i++) {
+                    const isBold = (i % 4 === 1); // Айрым логотиптерди даанараак кылып бөлүп көрсөтүү
+                    logosHtml += `
+                        <div class="bg-watermark-item ${isBold ? 'opacity-100 scale-105' : 'opacity-45'}">
+                            <div class="text-[36px] font-black leading-none tracking-tighter">
+                                <span class="text-[#0047AB]">G</span><span class="text-[#E11D48]">A</span>
+                            </div>
+                            <div class="text-[7px] font-extrabold tracking-[0.2em] uppercase mt-0.5">
+                                <span class="text-[#0047AB]">GRAND</span> <span class="text-[#E11D48]">ASIA</span>
+                            </div>
+                        </div>
+                    `;
+                }
+                fallbackWatermark.innerHTML = logosHtml;
+            }
+
+            if (logoImg && logoImg.getAttribute('src') && logoImg.getAttribute('src').trim() !== '') {
+                logoImg.classList.remove('hidden');
+                if (defaultIcon) defaultIcon.classList.add('hidden');
+            }
+
+            // Эгер арткы фонго сүрөт коюлган болсо, сүрөт жүктөлгөн учурда гана кошумча торчону жашыруу
+            if (customBg) {
+                const bgStyle = customBg.style.backgroundImage;
+                const match = bgStyle.match(/url\(['"]?(.*?)['"]?\)/);
+                if (match && match[1] && match[1].trim() !== '') {
+                    const testImg = new Image();
+                    testImg.onload = () => {
+                        if (fallbackWatermark) fallbackWatermark.classList.add('hidden');
+                    };
+                    testImg.onerror = () => {
+                        if (fallbackWatermark) fallbackWatermark.classList.remove('hidden');
+                    };
+                    testImg.src = match[1];
+                }
+            }
+        });
+    </script>
+</body>
+</html>
